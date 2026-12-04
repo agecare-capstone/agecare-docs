@@ -4,5 +4,5 @@
 
 - [ ] PLANILLA DE EVALUACIÓN FASE 3.xlsx
 - [x] Presentación Final del proyecto (Español).pptx
-- [ ] Plantilla Registro Uso IA Capstone.xlsx
+- [x] Plantilla Registro Uso IA Capstone.xlsx
 - [ ] Presentación Final del proyecto (Inglés).pptx *(optativo)*
