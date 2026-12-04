@@ -1,0 +1,72 @@
+name: agecare_app
+description: "AgeCare - Suite de cuidado de adultos mayores. App Flutter (familiar, cuidadora, adulto mayor)."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Estado y navegación
+  flutter_riverpod: ^2.5.1
+  go_router: ^14.2.0
+
+  # Red y almacenamiento
+  dio: ^5.5.0
+  flutter_secure_storage: ^9.2.2
+
+  # Wearables (Spike API) — SDK v3 (SpikeSDKV3): HealthKit / Health Connect / Garmin / Whoop
+  spike_flutter_sdk: ^4.7.14
+
+  # Tiempo real y multimedia
+  web_socket_channel: ^3.0.3     # chat WS (/ws/patients/{id}/chat)
+  image_picker: ^1.1.2           # fotos, escaneo de recetas
+  record: ^7.1.1                 # captura de notas de voz (STT)
+  audioplayers: ^6.1.0           # reproducción de notas de voz y TTS
+  flutter_tts: ^4.2.0            # voz del teléfono/navegador si el TTS del servidor no está
+  url_launcher: ^6.3.1           # tel:, mailto:, enlaces de invitación
+  share_plus: ^10.1.2            # compartir enlace de invitación
+  path_provider: ^2.1.4          # rutas temporales para notas de voz
+
+  # Notificaciones y sensores
+  flutter_local_notifications: ^17.2.4 # alarmas de medicación locales
+  firebase_core: ^3.8.0                # base para FCM
+  firebase_messaging: ^15.1.5          # token de push -> Azure Notification Hubs
+  permission_handler: ^11.3.1          # permisos de micrófono/ubicación/notif.
+  geolocator: ^13.0.2                  # ubicación para SOS
+
+  # Monetización
+  in_app_purchase: ^3.2.1        # premium de la cuidadora (IAP)
+
+  # UI
+  fl_chart: ^0.68.0
+  intl: '>=0.19.0 <0.21.0' # Agregado para evitar conflicto con flutter_localizations
+  cupertino_icons: ^1.0.8
+  flutter_svg: ^2.0.10
+  health: ^13.3.1
+  meta: ^1.15.0                        # @visibleForTesting en api_client.dart
+  pdf: ^3.13.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.14.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/logo_icon.png"
+  remove_alpha_ios: true
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/sounds/
+    - assets/fonts/ # Roboto (Apache 2.0) para PDFs con tildes y ñ

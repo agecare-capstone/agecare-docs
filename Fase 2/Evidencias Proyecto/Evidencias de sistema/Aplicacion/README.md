@@ -1,7 +1,8 @@
 # Evidencias de sistema · Aplicación
 
-Este repositorio guarda solo las evidencias. El código está en dos repositorios de la
-organización `agecare-capstone`, porque la app y el backend se compilan y despliegan por separado.
+La carpeta [codigo-app](codigo-app/) tiene una copia del código de la app Flutter, tomada de
+`CapstoneAgecare` en el commit `d850ace` (04/12/2026). El desarrollo sigue en los dos repositorios
+de la organización `agecare-capstone`, porque la app y el backend se compilan y despliegan por separado.
 
 | Entregable | Enlace |
 |---|---|
