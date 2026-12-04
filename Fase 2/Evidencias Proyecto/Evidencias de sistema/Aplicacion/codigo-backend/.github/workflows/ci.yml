@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  # Todas las PRs, también las que dependen de otra PR (base distinta de main).
+  pull_request:
+
+jobs:
+  tests:
+    name: Tests y contrato
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: agecare
+          POSTGRES_PASSWORD: agecare
+          POSTGRES_DB: agecare_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U agecare"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      DATABASE_URL: postgresql+asyncpg://agecare:agecare@localhost:5432/agecare_test
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements-dev.txt
+
+      # Linter estricto (DAC05-199): cualquier advertencia hace fallar el CI.
+      - run: ruff check .
+
+      # Las migraciones deben producir exactamente el esquema de los modelos.
+      - run: alembic upgrade head
+      # La última migración también debe poder revertirse (DAC05-198).
+      - run: alembic downgrade -1 && alembic upgrade head
+      - run: alembic check
+
+      # Incluye tests/test_contract.py: los 82 endpoints de la Especificación v1 de Alloxentric.
+      - run: pytest -q
