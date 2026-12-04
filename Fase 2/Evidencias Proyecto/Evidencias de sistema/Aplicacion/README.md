@@ -1,8 +1,9 @@
 # Evidencias de sistema · Aplicación
 
-La carpeta [codigo-app](codigo-app/) tiene una copia del código de la app Flutter, tomada de
-`CapstoneAgecare` en el commit `d850ace` (04/12/2026). El desarrollo sigue en los dos repositorios
-de la organización `agecare-capstone`, porque la app y el backend se compilan y despliegan por separado.
+Las carpetas [codigo-app](codigo-app/) y [codigo-backend](codigo-backend/) tienen una copia del código,
+tomada de `CapstoneAgecare` (commit `d850ace`) y `agecare-backend` (commit `3ddffc5`) el 04/12/2026.
+El desarrollo sigue en esos dos repositorios de la organización `agecare-capstone`, porque la app y el
+backend se compilan y despliegan por separado.
 
 | Entregable | Enlace |
 |---|---|

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+!.env.example
+storage/
+tests/.storage/
+.env.azure
+.last-image
+.api-url
+
+# Clave de la cuenta de servicio de Firebase (FCM). Nunca subirla.
+infra/firebase-service-account.json
